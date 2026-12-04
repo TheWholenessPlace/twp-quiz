@@ -51,6 +51,9 @@ export function buildIntakeRecord({
   bodyNotes,
   spiritualQuestion,
   oracleAddon,
+  stuckArea,
+  trackAnswer,
+  startingTrack,
   birthDate,
   birthTime,
   birthPlace,
@@ -70,6 +73,11 @@ export function buildIntakeRecord({
     what_are_you_carrying: carrying,
     pillar_focus_answer: want,
     pillar_notes: bodyNotes,
+    ...(modality === "mindwork" ? {
+      stuck_area: stuckArea || "",
+      which_sounds_most_like_you: trackAnswer || "",
+      starting_track: startingTrack || "",
+    } : {}),
     ...(modality === "soulwork" ? {
       spiritual_question: spiritualQuestion || "",
       oracle_reading_addon: oracleAddon ? "Yes, add 30 minute oracle reading ($50)" : "No",

@@ -50,6 +50,9 @@ export default function TWPQuiz() {
   const [bodyNotes, setBodyNotes] = useState("");
   const [spiritualQuestion, setSpiritualQuestion] = useState("");
   const [oracleAddon, setOracleAddon] = useState(false);
+  const [stuckArea, setStuckArea] = useState("");
+  const [stuckAreaOther, setStuckAreaOther] = useState("");
+  const [trackAnswer, setTrackAnswer] = useState("");
   const [format, setFormat] = useState("");
   const [bMonth, setBMonth] = useState("");
   const [bDay, setBDay] = useState("");
@@ -104,6 +107,9 @@ export default function TWPQuiz() {
       bodyNotes,
       spiritualQuestion,
       oracleAddon,
+      stuckArea: stuckArea && stuckArea === PILLAR_QUESTIONS.mindwork.area.other && stuckAreaOther.trim() ? `${stuckArea}: ${stuckAreaOther.trim()}` : stuckArea,
+      trackAnswer,
+      startingTrack: (PILLAR_QUESTIONS.mindwork.track.options.find(([a]) => a === trackAnswer) || [])[1] || "",
       birthDate,
       birthTime,
       birthPlace,
@@ -122,7 +128,7 @@ export default function TWPQuiz() {
     setShuffled(QUESTIONS.map((q) => [...q.a].sort(() => Math.random() - 0.5)));
     setEmail(""); setEmailSent(false);
     setModality(""); setBodyType(""); setDuration("");
-    setCarrying(""); setWant(""); setWantOther(""); setBodyNotes(""); setFormat(""); setSpiritualQuestion(""); setOracleAddon(false);
+    setCarrying(""); setWant(""); setWantOther(""); setBodyNotes(""); setFormat(""); setSpiritualQuestion(""); setOracleAddon(false); setStuckArea(""); setStuckAreaOther(""); setTrackAnswer("");
     setBMonth(""); setBDay(""); setBYear(""); setBirthTime(""); setBirthPlace("");
     setFullName(""); setPhone("");
   };
@@ -313,7 +319,17 @@ export default function TWPQuiz() {
           <p style={{ ...S.p, fontWeight: 700, marginBottom: 8 }}>What are you carrying right now?</p>
           <textarea style={{ ...S.input, minHeight: 84, resize: "vertical" }} placeholder="Say it plainly. There are no wrong answers." value={carrying} onChange={(e) => setCarrying(e.target.value)} />
 
-          <p style={{ ...S.p, fontWeight: 700, margin: "10px 0 8px" }}>{PILLAR_QUESTIONS[modality].focus.label}</p>
+          {PILLAR_QUESTIONS[modality].area && (<>
+            <p style={{ ...S.p, fontWeight: 700, margin: "10px 0 8px" }}>{PILLAR_QUESTIONS[modality].area.label}</p>
+            {PILLAR_QUESTIONS[modality].area.options.map((a) => <Pill key={a} label={a} active={stuckArea === a} onClick={() => setStuckArea(a)} />)}
+            {stuckArea && stuckArea === PILLAR_QUESTIONS[modality].area.other && (
+              <input autoFocus style={S.input} placeholder={PILLAR_QUESTIONS[modality].area.otherPlaceholder} value={stuckAreaOther} onChange={(e) => setStuckAreaOther(e.target.value)} />
+            )}
+            <p style={{ ...S.p, fontWeight: 700, margin: "18px 0 8px" }}>{PILLAR_QUESTIONS[modality].track.label}</p>
+            {PILLAR_QUESTIONS[modality].track.options.map(([a]) => <Pill key={a} label={a} active={trackAnswer === a} onClick={() => setTrackAnswer(a)} />)}
+          </>)}
+
+          <p style={{ ...S.p, fontWeight: 700, margin: PILLAR_QUESTIONS[modality].area ? "18px 0 8px" : "10px 0 8px" }}>{PILLAR_QUESTIONS[modality].focus.label}</p>
           {PILLAR_QUESTIONS[modality].focus.options.map((w) => <Pill key={w} label={w} active={want === w} onClick={() => setWant(w)} />)}
           {want && want === PILLAR_QUESTIONS[modality].focus.other && (
             <input autoFocus style={S.input} placeholder={PILLAR_QUESTIONS[modality].focus.otherPlaceholder} value={wantOther} onChange={(e) => setWantOther(e.target.value)} />
@@ -357,7 +373,7 @@ export default function TWPQuiz() {
           <input style={S.input} type="email" placeholder="Your email" value={email} onChange={(e) => setEmail(e.target.value)} />
           <input style={S.input} type="tel" placeholder="Your phone number" value={phone} onChange={(e) => setPhone(e.target.value)} />
 
-          <button style={{ ...S.primary, opacity: want && (FORMATS[modality].fixed || format) && fullName.trim() && email.includes("@") && phone.trim() ? 1 : 0.45 }} disabled={!(want && (FORMATS[modality].fixed || format) && fullName.trim() && email.includes("@") && phone.trim())} onClick={() => go("done")}>
+          <button style={{ ...S.primary, opacity: want && (!PILLAR_QUESTIONS[modality].area || (stuckArea && trackAnswer)) && (FORMATS[modality].fixed || format) && fullName.trim() && email.includes("@") && phone.trim() ? 1 : 0.45 }} disabled={!(want && (!PILLAR_QUESTIONS[modality].area || (stuckArea && trackAnswer)) && (FORMATS[modality].fixed || format) && fullName.trim() && email.includes("@") && phone.trim())} onClick={() => go("done")}>
             Continue to booking
           </button>
         </>)}
