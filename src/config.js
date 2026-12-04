@@ -89,8 +89,8 @@ export const MODALITIES = {
   },
   soulwork: {
     title: "Soulwork",
-    line: "This is a guided rest experience with breathing, stillness, and sound. You do not have to talk it through. You simply receive.",
-    happens: "I guide you out of your head and back into your body with slow breathing, deep rest with sound, and gentle release of what you are holding. You do not have to perform, produce, or explain anything. You leave with a quieter nervous system and one small practice to keep it that way.",
+    line: "This is a one on one session built around what you need that day. It may include sound, meditation, movement, or spiritual advising, which may use intuition, Human Design, or astrology to help guide the conversation.",
+    happens: "Each session is built around what you need that day. Depending on what comes up, we may use sound, meditation, movement, or spiritual advising, where we talk through the questions or experiences you bring in. Advising may use intuition, your Human Design, or astrology to help guide the conversation. At the start of each session, we decide together where to focus. You leave with one small practice to keep that connection going.",
   },
 };
 
@@ -146,6 +146,12 @@ export const SOUL_PRICING = {
   ],
 };
 
+// Soul Work only: optional 30 minute oracle reading add-on (oracle cards only, no tarot).
+export const SOUL_ADDON = {
+  label: "Add a 30 minute oracle reading · $50",
+  sub: "This adds 30 minutes to your session. I pull oracle cards for you and we talk through what they bring up.",
+};
+
 export const PILLAR_QUESTIONS = {
   bodywork: {
     focus: { label: "Where does your body hold tension the most?", options: ["My neck and shoulders", "My back", "My hips and legs", "All of it", "Somewhere else"], other: "Somewhere else", otherPlaceholder: "Tell me where you feel it most." },
@@ -158,6 +164,9 @@ export const PILLAR_QUESTIONS = {
   soulwork: {
     focus: { label: "What are you hoping to let go of?", options: ["The tension I have been holding", "The noise in my head", "Grief or heaviness", "I am not sure. I just need to rest.", "Something else"], other: "Something else", otherPlaceholder: "Tell me what you are hoping to let go of." },
     notes: { label: "Is there anything that helps you rest or gets in the way of rest?", placeholder: "Please share any sounds, scents, or other preferences." },
+    advisingNote: "Soul Work can include spiritual advising, which may use intuition, your Human Design, or astrology to help guide the conversation. We decide together at the start of each session whether to use it.",
+    spiritual: { label: "Is there a spiritual question or experience you want to bring to this session?", placeholder: "This is optional. Share as much or as little as you want." },
+    birthNote: "I use your birth date, time, and city to prepare your Human Design and astrology charts before we meet. Your birth time and city are optional, but they make your charts more accurate.",
   },
 };
 
@@ -220,7 +229,7 @@ export const RESULT_GUIDES = {
       "Do one small thing each day just because you enjoy it.",
       "Spend 10 minutes outside without music or a podcast. Notice what you see and hear.",
     ],
-    session: "Soulwork is a guided rest session with breathing, stillness, and sound. You do not have to talk it through or explain anything. It gives you quiet time to reconnect with yourself, and you leave with one small practice to keep that connection going.",
+    session: "Soulwork is a one on one session built around what you need that day. It may include breathing, stillness, sound, movement, or spiritual advising, which may use intuition, your Human Design, or astrology to help guide the conversation. We decide together where to focus, and you leave with one small practice to keep that connection going.",
   },
   regulate: {
     means: "You have been holding it together for a long time, and your body has been carrying the stress. The tension, the short temper, and the trouble settling down are signs that your nervous system has been on alert too long. Your body needs help learning that it can relax.",
