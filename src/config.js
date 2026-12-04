@@ -89,8 +89,8 @@ export const MODALITIES = {
   },
   soulwork: {
     title: "Soulwork",
-    line: "This is a one on one session built around what you need that day. It may include sound, meditation, movement, or spiritual advising using Human Design and astrology.",
-    happens: "Each session is built around what you need that day. Depending on what comes up, we may use sound, meditation, movement, or spiritual advising, where we use your Human Design and astrology to talk through the questions or experiences you bring in. At the start of each session, we decide together where to focus. You leave with one small practice to keep that connection going.",
+    line: "This is a one on one session built around what you need that day. It may include sound, meditation, movement, or spiritual advising guided by intuition, Human Design, and astrology.",
+    happens: "Each session is built around what you need that day. Depending on what comes up, we may use sound, meditation, movement, or spiritual advising, where I guide you through intuition, your Human Design, and astrology to talk through the questions or experiences you bring in. At the start of each session, we decide together where to focus. You leave with one small practice to keep that connection going.",
   },
 };
 
@@ -164,7 +164,7 @@ export const PILLAR_QUESTIONS = {
   soulwork: {
     focus: { label: "What are you hoping to let go of?", options: ["The tension I have been holding", "The noise in my head", "Grief or heaviness", "I am not sure. I just need to rest.", "Something else"], other: "Something else", otherPlaceholder: "Tell me what you are hoping to let go of." },
     notes: { label: "Is there anything that helps you rest or gets in the way of rest?", placeholder: "Please share any sounds, scents, or other preferences." },
-    advisingNote: "Soul Work can include spiritual advising using your Human Design and astrology. We decide together at the start of each session whether to use it.",
+    advisingNote: "Soul Work can include spiritual advising guided by intuition, your Human Design, and astrology. We decide together at the start of each session whether to use it.",
     spiritual: { label: "Is there a spiritual question or experience you want to bring to this session?", placeholder: "This is optional. Share as much or as little as you want." },
     birthNote: "I use your birth date, time, and city to prepare your Human Design and astrology charts before we meet. Your birth time and city are optional, but they make your charts more accurate.",
   },
@@ -229,7 +229,7 @@ export const RESULT_GUIDES = {
       "Do one small thing each day just because you enjoy it.",
       "Spend 10 minutes outside without music or a podcast. Notice what you see and hear.",
     ],
-    session: "Soulwork is a one on one session built around what you need that day. It may include breathing, stillness, sound, movement, or spiritual advising using your Human Design and astrology. We decide together where to focus, and you leave with one small practice to keep that connection going.",
+    session: "Soulwork is a one on one session built around what you need that day. It may include breathing, stillness, sound, movement, or spiritual advising guided by intuition, your Human Design, and astrology. We decide together where to focus, and you leave with one small practice to keep that connection going.",
   },
   regulate: {
     means: "You have been holding it together for a long time, and your body has been carrying the stress. The tension, the short temper, and the trouble settling down are signs that your nervous system has been on alert too long. Your body needs help learning that it can relax.",
