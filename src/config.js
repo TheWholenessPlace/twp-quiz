@@ -148,7 +148,7 @@ export const SOUL_PRICING = {
 
 // Soul Work only: optional 30 minute oracle reading add-on (oracle cards only, no tarot).
 export const SOUL_ADDON = {
-  label: "Add a 30 minute oracle reading",
+  label: "Add a 30 minute oracle reading · $50",
   sub: "This adds 30 minutes to your session. I pull oracle cards for you and we talk through what they bring up.",
 };
 

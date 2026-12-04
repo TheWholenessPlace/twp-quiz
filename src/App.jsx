@@ -370,7 +370,7 @@ export default function TWPQuiz() {
             <p style={{ ...S.p, margin: 0 }}>
               <strong>{MODALITIES[modality]?.title}</strong>
               {modality === "bodywork" ? <> · {bodyType}{duration && <> · {duration}</>}</> : <> · {duration}</>}
-              {modality === "soulwork" && oracleAddon && <><br /><span style={{ fontWeight: 400 }}>Plus a 30 minute oracle reading</span></>}
+              {modality === "soulwork" && oracleAddon && <><br /><span style={{ fontWeight: 400 }}>Plus a 30 minute oracle reading · $50</span></>}
               <br /><span style={{ fontWeight: 400 }}>{FORMATS[modality]?.fixed || format}</span>
             </p>
           </div>

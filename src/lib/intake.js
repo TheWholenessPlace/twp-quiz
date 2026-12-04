@@ -72,7 +72,7 @@ export function buildIntakeRecord({
     pillar_notes: bodyNotes,
     ...(modality === "soulwork" ? {
       spiritual_question: spiritualQuestion || "",
-      oracle_reading_addon: oracleAddon ? "Yes, add 30 minute oracle reading" : "No",
+      oracle_reading_addon: oracleAddon ? "Yes, add 30 minute oracle reading ($50)" : "No",
     } : {}),
     birth_date: birthDate,
     birth_time: birthTime,
