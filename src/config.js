@@ -84,8 +84,8 @@ export const MODALITIES = {
   },
   mindwork: {
     title: "Mindwork",
-    line: "This is a one on one working conversation. It is coaching, not therapy, for when you need to think something through.",
-    happens: "You bring what has gotten too heavy to sort out alone, such as a decision, a transition, or a mental load. We slow down, get honest about what is really going on, and work through it. You leave with a clear next step, written down.",
+    line: "This is one on one online coaching and mentoring for when you feel stuck in one area of your life. It is coaching, not therapy.",
+    happens: "Mind Work is one on one online coaching and mentoring for when you feel stuck in one area of your life. Depending on what you bring, we may sort through a decision you keep circling, build a plan to get past what keeps stopping you, or name your strengths so you can trust them again. At the start of each session, we decide together where to focus. You leave with one clear next step, written down.",
   },
   soulwork: {
     title: "Soulwork",
@@ -159,7 +159,14 @@ export const PILLAR_QUESTIONS = {
   },
   mindwork: {
     focus: { label: "What would make this session a success for you?", options: ["I want to make a decision.", "I want to start a plan.", "I want to untangle a pattern.", "I will know it when I feel it.", "Something else"], other: "Something else", otherPlaceholder: "Tell me what would make this session a success for you." },
-    notes: null,
+    notes: { label: "What have you already tried?", placeholder: "This is optional." },
+    area: { label: "What area of your life feels stuck?", options: ["Work or career", "A relationship", "Family", "A life change", "My confidence", "Something else"], other: "Something else", otherPlaceholder: "Tell me which area." },
+    track: { label: "Which sounds most like you right now?", options: [
+      ["I keep going back and forth and can't decide.", "Clarity"],
+      ["I know what I want, but I keep getting in my own way.", "Coaching and Mentoring"],
+      ["I lost my confidence, or my life changed and I don't know where I fit.", "Strengths"],
+      ["I'm not sure.", "Clarity (not sure)"],
+    ] },
   },
   soulwork: {
     focus: { label: "What are you hoping to let go of?", options: ["The tension I have been holding", "The noise in my head", "Grief or heaviness", "I am not sure. I just need to rest.", "Something else"], other: "Something else", otherPlaceholder: "Tell me what you are hoping to let go of." },
@@ -214,7 +221,7 @@ export const RESULT_GUIDES = {
       "Take one 10 minute break each day with no phone, no tasks, and no one needing you.",
       "Pick one thing on your list that can wait, and let it wait.",
     ],
-    session: "Mindwork gives you a set time to sort through what is on your mind with someone in your corner. We name what is really going on, decide what matters most, and you leave with one clear next step, written down.",
+    session: "Mindwork is one on one online coaching and mentoring. Depending on what you bring, we may sort through a decision you keep circling, build a plan to get past what keeps stopping you, or name your strengths so you can trust them again. At the start of each session, we decide together where to focus. You leave with one clear next step, written down.",
   },
   reconnect: {
     means: "You have spent so much time taking care of everyone else that you have lost track of yourself. You are still in there. You need time and space to come back to what you feel and what you want.",
