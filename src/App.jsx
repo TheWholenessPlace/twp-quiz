@@ -9,6 +9,7 @@ import {
   BODYWORK_PRICING,
   SOUL_SETTINGS,
   SOUL_PRICING,
+  SOUL_ADDON,
   PILLAR_QUESTIONS,
   FORMATS,
   DARK_SCREENS,
@@ -47,6 +48,8 @@ export default function TWPQuiz() {
   const [want, setWant] = useState("");
   const [wantOther, setWantOther] = useState("");
   const [bodyNotes, setBodyNotes] = useState("");
+  const [spiritualQuestion, setSpiritualQuestion] = useState("");
+  const [oracleAddon, setOracleAddon] = useState(false);
   const [format, setFormat] = useState("");
   const [bMonth, setBMonth] = useState("");
   const [bDay, setBDay] = useState("");
@@ -99,6 +102,8 @@ export default function TWPQuiz() {
       carrying,
       want: want && want === PILLAR_QUESTIONS[modality]?.focus.other && wantOther.trim() ? `${want}: ${wantOther.trim()}` : want,
       bodyNotes,
+      spiritualQuestion,
+      oracleAddon,
       birthDate,
       birthTime,
       birthPlace,
@@ -117,7 +122,7 @@ export default function TWPQuiz() {
     setShuffled(QUESTIONS.map((q) => [...q.a].sort(() => Math.random() - 0.5)));
     setEmail(""); setEmailSent(false);
     setModality(""); setBodyType(""); setDuration("");
-    setCarrying(""); setWant(""); setWantOther(""); setBodyNotes(""); setFormat("");
+    setCarrying(""); setWant(""); setWantOther(""); setBodyNotes(""); setFormat(""); setSpiritualQuestion(""); setOracleAddon(false);
     setBMonth(""); setBDay(""); setBYear(""); setBirthTime(""); setBirthPlace("");
     setFullName(""); setPhone("");
   };
@@ -294,6 +299,9 @@ export default function TWPQuiz() {
             <p style={{ ...S.p, fontWeight: 700, margin: "18px 0 8px" }}>How much time does today need?</p>
             {SOUL_PRICING[format].map(([d, sub]) => <Pill key={d} label={d} sub={sub} active={duration === d} onClick={() => setDuration(d)} />)}
             {format !== "Online" && <p style={S.fine}>A small distance fee applies outside my service area. I will confirm it with you when you book.</p>}
+            <p style={{ ...S.p, fontWeight: 700, margin: "18px 0 8px" }}>Would you like to add an oracle reading?</p>
+            <Pill label={SOUL_ADDON.label} sub={SOUL_ADDON.sub} active={oracleAddon} onClick={() => setOracleAddon(!oracleAddon)} />
+            <p style={S.fine}>This is optional. Tap again to remove it.</p>
           </>)}
           <button style={{ ...S.primary, opacity: format && duration ? 1 : 0.45 }} disabled={!(format && duration)} onClick={() => go("intake")}>Continue</button>
         </>)}
@@ -319,8 +327,14 @@ export default function TWPQuiz() {
             <textarea style={{ ...S.input, minHeight: 64, resize: "vertical" }} placeholder={PILLAR_QUESTIONS[modality].notes.placeholder} value={bodyNotes} onChange={(e) => setBodyNotes(e.target.value)} />
           </>)}
 
+          {PILLAR_QUESTIONS[modality].spiritual && (<>
+            <p style={{ ...S.p, fontWeight: 700, margin: "18px 0 4px" }}>{PILLAR_QUESTIONS[modality].spiritual.label}</p>
+            <p style={{ ...S.fine, marginBottom: 8 }}>{PILLAR_QUESTIONS[modality].advisingNote}</p>
+            <textarea style={{ ...S.input, minHeight: 64, resize: "vertical" }} placeholder={PILLAR_QUESTIONS[modality].spiritual.placeholder} value={spiritualQuestion} onChange={(e) => setSpiritualQuestion(e.target.value)} />
+          </>)}
+
           <p style={{ ...S.p, fontWeight: 700, margin: "18px 0 4px" }}>Help me tailor your session.</p>
-          <p style={{ ...S.fine, marginBottom: 10 }}>I ask for your birthday so I can celebrate you and personalize your care. Your birth time and city are optional. I use a whole person approach to prepare for your session.</p>
+          <p style={{ ...S.fine, marginBottom: 10 }}>{PILLAR_QUESTIONS[modality].birthNote || "I ask for your birthday so I can celebrate you and personalize your care. Your birth time and city are optional. I use a whole person approach to prepare for your session."}</p>
           <p style={{ ...S.p, fontSize: 15, fontWeight: 700, color: C.navy, margin: "0 0 6px" }}>Birthday</p>
           <div style={{ display: "flex", gap: 8 }}>
             {[
@@ -356,10 +370,12 @@ export default function TWPQuiz() {
             <p style={{ ...S.p, margin: 0 }}>
               <strong>{MODALITIES[modality]?.title}</strong>
               {modality === "bodywork" ? <> · {bodyType}{duration && <> · {duration}</>}</> : <> · {duration}</>}
+              {modality === "soulwork" && oracleAddon && <><br /><span style={{ fontWeight: 400 }}>Plus a 30 minute oracle reading</span></>}
               <br /><span style={{ fontWeight: 400 }}>{FORMATS[modality]?.fixed || format}</span>
             </p>
           </div>
           <p style={S.p}>You said you're carrying: <em>{carrying || "Nothing shared yet."}</em></p>
+          {modality === "soulwork" && oracleAddon && <p style={S.p}>When you book on Vagaro, add the oracle reading to your Soul Work session.</p>}
           <div style={{ ...S.card, background: C.cream, color: C.navy }}>
             <p style={{ ...S.p, fontWeight: 700, marginBottom: 8 }}>How booking works on Vagaro</p>
             <p style={{ ...S.p, fontSize: 15.5, marginBottom: 10, color: C.navy }}>I use Vagaro to schedule appointments. When you tap the button below, my Vagaro page opens in a new tab. Here is what to expect.</p>
