@@ -53,6 +53,7 @@ export default function TWPQuiz() {
   const [stuckArea, setStuckArea] = useState("");
   const [stuckAreaOther, setStuckAreaOther] = useState("");
   const [trackAnswer, setTrackAnswer] = useState("");
+  const [missingAnswer, setMissingAnswer] = useState("");
   const [format, setFormat] = useState("");
   const [bMonth, setBMonth] = useState("");
   const [bDay, setBDay] = useState("");
@@ -109,6 +110,7 @@ export default function TWPQuiz() {
       oracleAddon,
       stuckArea: stuckArea && stuckArea === PILLAR_QUESTIONS.mindwork.area.other && stuckAreaOther.trim() ? `${stuckArea}: ${stuckAreaOther.trim()}` : stuckArea,
       trackAnswer,
+      missingAnswer,
       startingTrack: (PILLAR_QUESTIONS.mindwork.track.options.find(([a]) => a === trackAnswer) || [])[1] || "",
       birthDate,
       birthTime,
@@ -128,7 +130,7 @@ export default function TWPQuiz() {
     setShuffled(QUESTIONS.map((q) => [...q.a].sort(() => Math.random() - 0.5)));
     setEmail(""); setEmailSent(false);
     setModality(""); setBodyType(""); setDuration("");
-    setCarrying(""); setWant(""); setWantOther(""); setBodyNotes(""); setFormat(""); setSpiritualQuestion(""); setOracleAddon(false); setStuckArea(""); setStuckAreaOther(""); setTrackAnswer("");
+    setCarrying(""); setWant(""); setWantOther(""); setBodyNotes(""); setFormat(""); setSpiritualQuestion(""); setOracleAddon(false); setStuckArea(""); setStuckAreaOther(""); setTrackAnswer(""); setMissingAnswer("");
     setBMonth(""); setBDay(""); setBYear(""); setBirthTime(""); setBirthPlace("");
     setFullName(""); setPhone("");
   };
@@ -341,6 +343,11 @@ export default function TWPQuiz() {
           {PILLAR_QUESTIONS[modality].notes && (<>
             <p style={{ ...S.p, fontWeight: 700, margin: "18px 0 8px" }}>{PILLAR_QUESTIONS[modality].notes.label}</p>
             <textarea style={{ ...S.input, minHeight: 64, resize: "vertical" }} placeholder={PILLAR_QUESTIONS[modality].notes.placeholder} value={bodyNotes} onChange={(e) => setBodyNotes(e.target.value)} />
+          </>)}
+
+          {PILLAR_QUESTIONS[modality].missing && (<>
+            <p style={{ ...S.p, fontWeight: 700, margin: "18px 0 8px" }}>{PILLAR_QUESTIONS[modality].missing.label}</p>
+            <textarea style={{ ...S.input, minHeight: 64, resize: "vertical" }} placeholder={PILLAR_QUESTIONS[modality].missing.placeholder} value={missingAnswer} onChange={(e) => setMissingAnswer(e.target.value)} />
           </>)}
 
           {PILLAR_QUESTIONS[modality].spiritual && (<>
