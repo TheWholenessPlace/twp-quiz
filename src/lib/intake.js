@@ -54,6 +54,7 @@ export function buildIntakeRecord({
   stuckArea,
   trackAnswer,
   startingTrack,
+  missingAnswer,
   birthDate,
   birthTime,
   birthPlace,
@@ -77,6 +78,7 @@ export function buildIntakeRecord({
       stuck_area: stuckArea || "",
       which_sounds_most_like_you: trackAnswer || "",
       starting_track: startingTrack || "",
+      what_might_be_missing: missingAnswer || "",
     } : {}),
     ...(modality === "soulwork" ? {
       spiritual_question: spiritualQuestion || "",

@@ -84,8 +84,8 @@ export const MODALITIES = {
   },
   mindwork: {
     title: "Mindwork",
-    line: "This is one on one online coaching and mentoring for when you feel stuck in one area of your life. It is coaching, not therapy.",
-    happens: "Mind Work is one on one online coaching and mentoring for when you feel stuck in one area of your life. Depending on what you bring, we may sort through a decision you keep circling, build a plan to get past what keeps stopping you, or name your strengths so you can trust them again. At the start of each session, we decide together where to focus. You leave with one clear next step, written down.",
+    line: "This is one on one online coaching and mentoring that helps you see what you can't see on your own. It is non clinical work, not therapy.",
+    happens: "Mind Work is one on one online coaching and mentoring that helps you see what you can't see on your own. I bring a different perspective and point out blind spots, so you can handle what's in front of you more effectively. Depending on what you bring, we may look at a decision you keep circling, a pattern that keeps repeating, or strengths you've stopped noticing. At the start of each session, we decide together where to focus. You leave with one clear next step, written down. This is non clinical work, grounded in my experience and educational background.",
   },
   soulwork: {
     title: "Soulwork",
@@ -158,12 +158,13 @@ export const PILLAR_QUESTIONS = {
     notes: { label: "Is there anything about your body I should know?", placeholder: "Please share any injuries, sensitivities, or allergies." },
   },
   mindwork: {
-    focus: { label: "What would make this session a success for you?", options: ["I want to make a decision.", "I want to start a plan.", "I want to untangle a pattern.", "I will know it when I feel it.", "Something else"], other: "Something else", otherPlaceholder: "Tell me what would make this session a success for you." },
+    focus: { label: "What would make this session a success for you?", options: ["I want to make a decision.", "I want to see my situation from a different angle.", "I want to untangle a pattern.", "I will know it when I feel it.", "Something else"], other: "Something else", otherPlaceholder: "Tell me what would make this session a success for you." },
     notes: { label: "What have you already tried?", placeholder: "This is optional." },
+    missing: { label: "What do you think you might be missing?", placeholder: "It's okay if you don't know. That's what we'll look at together." },
     area: { label: "What area of your life feels stuck?", options: ["Work or career", "A relationship", "Family", "A life change", "My confidence", "Something else"], other: "Something else", otherPlaceholder: "Tell me which area." },
     track: { label: "Which sounds most like you right now?", options: [
       ["I keep going back and forth and can't decide.", "Clarity"],
-      ["I know what I want, but I keep getting in my own way.", "Coaching and Mentoring"],
+      ["I keep running into the same problem, and I can't see why.", "Coaching and Mentoring"],
       ["I lost my confidence, or my life changed and I don't know where I fit.", "Strengths"],
       ["I'm not sure.", "Clarity (not sure)"],
     ] },
@@ -221,7 +222,7 @@ export const RESULT_GUIDES = {
       "Take one 10 minute break each day with no phone, no tasks, and no one needing you.",
       "Pick one thing on your list that can wait, and let it wait.",
     ],
-    session: "Mindwork is one on one online coaching and mentoring. Depending on what you bring, we may sort through a decision you keep circling, build a plan to get past what keeps stopping you, or name your strengths so you can trust them again. At the start of each session, we decide together where to focus. You leave with one clear next step, written down.",
+    session: "Mindwork is one on one online coaching and mentoring that helps you see what you can't see on your own. I bring a different perspective and point out blind spots, so you can handle what's in front of you more effectively. Depending on what you bring, we may look at a decision you keep circling, a pattern that keeps repeating, or strengths you've stopped noticing. At the start of each session, we decide together where to focus. You leave with one clear next step, written down. This is non clinical work, grounded in my experience and educational background.",
   },
   reconnect: {
     means: "You have spent so much time taking care of everyone else that you have lost track of yourself. You are still in there. You need time and space to come back to what you feel and what you want.",
