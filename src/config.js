@@ -163,10 +163,10 @@ export const PILLAR_QUESTIONS = {
     missing: { label: "What do you think you might be missing?", placeholder: "It's okay if you don't know. That's what we'll look at together." },
     area: { label: "What area of your life feels stuck?", options: ["Work or career", "A relationship", "Family", "A life change", "My confidence", "Something else"], other: "Something else", otherPlaceholder: "Tell me which area." },
     track: { label: "Which sounds most like you right now?", options: [
-      ["I keep going back and forth and can't decide.", "Clarity"],
-      ["I keep running into the same problem, and I can't see why.", "Coaching and Mentoring"],
-      ["I lost my confidence, or my life changed and I don't know where I fit.", "Strengths"],
-      ["I'm not sure.", "Clarity (not sure)"],
+      ["I keep going back and forth and can't decide.", "A decision she keeps circling"],
+      ["I keep running into the same problem, and I can't see why.", "A pattern that keeps repeating"],
+      ["I lost my confidence, or my life changed and I don't know where I fit.", "Strengths she's stopped noticing"],
+      ["I'm not sure.", "A decision she keeps circling (not sure, listen during check in)"],
     ] },
   },
   soulwork: {

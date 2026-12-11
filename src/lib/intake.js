@@ -77,7 +77,7 @@ export function buildIntakeRecord({
     ...(modality === "mindwork" ? {
       stuck_area: stuckArea || "",
       which_sounds_most_like_you: trackAnswer || "",
-      starting_track: startingTrack || "",
+      starting_focus: startingTrack || "",
       what_might_be_missing: missingAnswer || "",
     } : {}),
     ...(modality === "soulwork" ? {
